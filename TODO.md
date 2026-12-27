@@ -102,7 +102,7 @@ Estado de las tareas del tuning de la instancia Taiga para el equipo real.
 ## Notas
 
 - Taiga API base: `http://127.0.0.1:4021/api/v1`
-- Auth Taiga: `admin@admin.com` / `Admin123456!` (usa `username`, no `email`)
+- Auth Taiga: `TU_USUARIO` / `TU_CONTRASEÑA` (usa `username`, no `email`)
 - n8n URL: `http://127.0.0.1:5678`
 - n8n usuario: `joseluissanchezfernandez@gmail.com` (rol owner)
 - Credencial Telegram en n8n: `Telegram n8n-factory API` (tipo `telegramApi`)
