@@ -27,7 +27,7 @@ cmd_create() {
   payload=$(python3 -c "
 import json, sys
 data = {
-    'name': sys.argv[1],
+    'subject': sys.argv[1],
     'project': int(sys.argv[2]),
     'description': sys.argv[3] if len(sys.argv) > 3 else ''
 }
