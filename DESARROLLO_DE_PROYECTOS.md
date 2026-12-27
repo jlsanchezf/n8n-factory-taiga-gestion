@@ -1,1 +1,0 @@
-/home/ubuntu/proyectos/mejora-continua/DESARROLLO_DE_PROYECTOS.md.template

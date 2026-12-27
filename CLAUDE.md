@@ -1,1 +1,0 @@
-/home/ubuntu/proyectos/mejora-continua/CLAUDE.md.template
