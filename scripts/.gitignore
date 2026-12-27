@@ -1,0 +1,67 @@
+# =============================================================================
+# .gitignore para taiga-gestion
+# Nunca commitear credenciales ni tokens reales
+# =============================================================================
+
+# Archivo de configuración con credenciales reales
+taiga-config.env
+*.env
+*.env.local
+*.env.*.local
+
+# Tokens y secretos
+*.token
+*.key
+*.pem
+*secret*
+*credentials*
+
+# Archivos temporales y de token
+/tmp/taiga-token.txt
+taiga-token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+lib/
+lib64/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Bash
+*.sh.swp
+*.sh~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
