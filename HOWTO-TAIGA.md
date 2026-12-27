@@ -470,8 +470,104 @@ Ejemplo completo de uso de los scripts:
 ## 10. Notas importantes
 
 - **Puerto Taiga API:** `http://127.0.0.1:4021/api/v1` (cambiado de 8000 a 4021)
-- **Puerto Taiga Front:** `http://127.0.0.1:4022` (cambiado de 8100 a 4022)
-- **Puerto PostgreSQL Taiga:** `127.0.0.1:4020` (cambiado de 5433 a 4020)
+- **Taiga Front:** `http://127.0.0.1:4022` (cambiado de 8100 a 4022)
+- **PostgreSQL Taiga:** `127.0.0.1:4020` (cambiado de 5433 a 4020)
+- **Auth:** Usar `username` (email), no `email`, en el endpoint `/auth`
+- **POST /api/v1/users:** Retorna 405 NotSupported. Usar `manage.py shell` para crear usuarios.
+- **Webhooks:** El webhook original (id: 1) fue eliminado de la base de datos porque fallaba al serializar objetos. Re-crear con cuidado.
+- **Credenciales:** `admin@admin.com` / `Admin123456!`
+
+---
+
+## 11. Reglas de obligado cumplimiento — Uso de scripts de gestión
+
+**Es obligatorio usar los scripts de esta carpeta (`scripts/`) para cualquier operación en Taiga.** No se permite realizar cambios directamente en la base de datos ni ejecutar comandos `curl` sueltos contra la API sin pasar por los scripts proporcionados.
+
+**Razón:** Los scripts contienen las validaciones, formateo de payloads y manejo de errores necesarios para mantener la integridad de los datos en Taiga. Ejecutar llamadas directamente a la API puede dejar datos inconsistentes o romper las relaciones entre entidades (epics, user stories, tareas, issues, milestones, etc.).
+
+**Operaciones que SIEMPRE deben hacerse mediante los scripts:**
+- Crear, actualizar o eliminar tareas, user stories, epics e issues
+- Asignar usuarios a tareas o proyectos
+- Cambiar estado, prioridad o severidad de cualquier entidad
+- Añadir comentarios o etiquetas
+- Crear o modificar proyectos, milestones y versiones
+- Crear o eliminar webhooks
+- Crear o modificar roles, credenciales o usuarios
+
+---
+
+## 12. Reportar errores en el uso de scripts
+
+Si encuentras cualquier error al ejecutar cualquiera de los scripts de gestión de Taiga, **debes documentarlo obligatoriamente en los ficheros de mejora continua**:
+
+### Dónde documentar
+Edita los archivos correspondientes en `/home/ubuntu/proyectos/tunear-taiga/mejora-continua-*.md`:
+
+| Archivo | Cuándo usarlo |
+|---------|---------------|
+| `mejora-continua-n8n.md` | Problemas relacionados con n8n, webhooks o integraciones |
+| `mejora-continua-jefe-de-proyecto.md` | Problemas de planificación, roles o permisos |
+| `mejora-continua-config-vps.md` | Problemas de configuración del VPS, Docker, puertos o red |
+| `mejora-continua-otros.md` | Cualquier otro problema no cubierto arriba |
+
+### Qué documentar
+Cada entrada de error debe incluir:
+1. **Fecha y hora** del error
+2. **Script ejecutado** y comando completo
+3. **Mensaje de error completo** (incluyendo traceback si lo hay)
+4. **Contexto** (qué estabas intentando hacer, en qué proyecto)
+5. **Solución aplicada** (si la hay) o "pendiente de resolver"
+6. **Versión del script** (revisar el historial de commits del repositorio)
+
+---
+
+## 13. Necesidades no implementadas — Proponer mejoras
+
+Si necesitas una funcionalidad que **no está implementada** en los scripts actuales:
+
+### 1. Documentar la necesidad
+Edita el archivo `mejora-continua-otros.md` con:
+- **Nombre de la funcionalidad** que necesitas
+- **Por qué la necesitas** (contexto y caso de uso)
+- **Prioridad** (alta, media, baja)
+
+### 2. Proponer la solución
+Incluye en el mismo documento:
+- **Cómo crees que debería implementarse** (qué parámetros, qué campos, qué flujo)
+- **Ejemplo de uso** del comando que te gustaría tener
+- **Si tienes una solución propuesta**, incluye el código o pseudocódigo
+
+### 3. Ejemplo de entrada en `mejora-continua-otros.md`:
+
+```markdown
+## Necesidad: Crear user story vinculada a epic existente
+
+**Descripción:** Necesito crear una user story y asociarla automáticamente a un epic existente al momento de crearla.
+
+**Por qué:** Actualmente se crea la user story y luego hay que editarla para asignarle el epic. Esto es propenso a errores si se olvida.
+
+**Solución propuesta:** Añadir parámetro opcional `--epic-id` al comando `taiga-user-stories.sh create` que automáticamente vincule la US al epic especificado.
+
+**Estado:** Pendiente de implementar
+```
+
+---
+
+## 11. Referencias cruzadas
+
+- `README.md` — propósito y guía de uso del proyecto tunear-taiga
+- `CONSUMO-VPS.md` — consumo de recursos del VPS
+- `TODO.md` — lista de tareas con estados
+- `HOWTO-VPS-CONFIG.md` — guía completa de servicios, puertos y acceso al VPS
+- `scrum-master.config.json` — configuración del proyecto Scrum Master (n8n, Taiga, Wiki.js)
+
+---
+
+## 12. Notas importantes
+
+- **Puerto Taiga API:** `http://127.0.0.1:4021/api/v1` (cambiado de 8000 a 4021)
+- **Taiga Front:** `http://127.0.0.1:4022` (cambiado de 8100 a 4022)
+- **PostgreSQL Taiga:** `127.0.0.1:4020` (cambiado de 5433 a 4020)
 - **Auth:** Usar `username` (email), no `email`, en el endpoint `/auth`
 - **POST /api/v1/users:** Retorna 405 NotSupported. Usar `manage.py shell` para crear usuarios.
 - **Webhooks:** El webhook original (id: 1) fue eliminado de la base de datos porque fallaba al serializar objetos. Re-crear con cuidado.
